@@ -26,5 +26,6 @@ services:
       - "30005:30005" #端口
       - "30006:30006" #端口
       - "30007:30007" #端口
+      - "30008:30008" #端口
     volumes:
       - ./config:/usr/local/etc/haproxy:ro
