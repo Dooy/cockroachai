@@ -18,7 +18,7 @@
 
 - `anti-bruteforce.sh` - 主程序脚本
 - `anti-bruteforce.conf` - 配置文件
-- `anti-bruteforce.service` - systemd 服务文件
+- `-bruteforce.service` - systemd 服务文件
 
 ## 配置说明
 
@@ -142,7 +142,7 @@ sudo ./anti-bruteforce.sh init
 4. 封禁使用 iptables 的自定义链 `ANTI_BRUTEFORCE`
 5. 如果设置了封禁时长，到期后自动解封
 
-## 支持的服务
+## 支持的服务anti
 
 - **sshd**: SSH 登录失败检测
 - **nginx**: HTTP 401/403 错误检测
@@ -200,6 +200,7 @@ sudo ip6tables -X ANTI_BRUTEFORCE 2>/dev/null
 ### 服务无法启动
 
 检查日志：
+
 ```bash
 sudo journalctl -u anti-bruteforce -n 50
 ```
@@ -207,6 +208,7 @@ sudo journalctl -u anti-bruteforce -n 50
 ### 没有检测到攻击
 
 1. 确认 journalctl 可以读取到日志：
+
    ```bash
    sudo journalctl -u sshd --since "30 minutes ago" | grep -i failed
    ```
